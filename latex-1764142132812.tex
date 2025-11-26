@@ -1,0 +1,268 @@
+\documentclass[UTF8]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath}
+\usepackage[a4paper]{geometry}
+\usepackage{enumitem}
+\usepackage{CJKutf8}
+
+
+\title{算法分析与设计第一次线上作业}
+\author{孙达明 42517012}
+\date{2025年11月26日 周三}
+
+\begin{document}
+% 如果用的编译器打包的时候不支持中文 解除这个注释和下面倒数第二行对应的CJK
+%\begin{CJK}{UTF8}{gbsn}
+
+\maketitle
+
+\section*{Exercises部分}
+
+
+\begin{enumerate}
+  \item 如何修改几乎任何算法，使其获得良好的最佳情况运行时间？
+
+  答：通过引入随机性，使得算法的运行时间独立于输入数据的初始顺序，从而避免特定输入触发最坏情况，进而“几乎总是”获得良好的期望运行时间。
+
+  \item 重写合并（MERGE）过程，不使用哨兵元素，而是当左数组L或右数组R的所有元素均已复制回数组A后停止，再将另一个数组的剩余元素复制回A。
+  
+答：\\
+\hspace{2em}(⇒) 设算法运行时间 $T(n)=\Theta(g(n))$。\\
+\hspace{4em}由 $\Theta$ 定义，存在 $c_1,c_2,n_0>0$ 使得对所有输入规模 $n\ge n_0$ 均有\\
+\hspace{6em}$c_1g(n)\le T(n)\le c_2g(n)$。\\
+\hspace{4em}该不等式对\textbf{任何}输入实例成立，故\\
+\hspace{6em}最坏情况运行时间 $\displaystyle\max_{|I|=n}T(I)\le c_2g(n)\Rightarrow O(g(n))$；\\
+\hspace{6em}最佳情况运行时间 $\displaystyle\min_{|I|=n}T(I)\ge c_1g(n)\Rightarrow\Omega(g(n))$。\\
+
+\hspace{2em}(⇐) 设最坏情况运行时间为 $O(g(n))$，最佳情况运行时间为 $\Omega(g(n))$。\\
+\hspace{4em}则存在 $c_2,n_2>0$ 使所有输入 $I$ 满足 $T(I)\le c_2g(n)$；\\
+\hspace{4em}存在 $c_1,n_1>0$ 与某一输入 $I'$ 满足 $T(I')\ge c_1g(n)$。\\
+\hspace{4em}取 $n_0=\max\{n_1,n_2\}$，则对任意 $n\ge n_0$ 有\\
+\hspace{6em}$c_1g(n)\le\min T(I)\le T(I)\le\max T(I)\le c_2g(n)$，\\
+\hspace{4em}即 $T(n)=\Theta(g(n))$。\\
+
+\hspace{2em}综上，命题得证。
+
+  \item 证明：一个算法的运行时间为$\Theta(g(n))$，当且仅当其最坏情况运行时间为$O(g(n))$且最佳情况运行时间为$\Omega(g(n))$。
+
+答：\\
+\hspace{2em}(=>) 设算法运行时间 T(n) = Theta(g(n))。\\
+\hspace{4em}则存在常数 c1,c2,n0>0 使得对所有输入规模 n>=n0 有\\
+\hspace{6em}c1*g(n) <= T(n) <= c2*g(n)。\\
+\hspace{4em}该不等式对任意输入实例成立，故\\
+\hspace{6em}max T(I) <= c2*g(n)  =>  最坏情况 = O(g(n))；\\
+\hspace{6em}min T(I) >= c1*g(n)  =>  最佳情况 = Omega(g(n))。\\
+
+\hspace{2em}(<=) 设最坏情况为 O(g(n))，最佳情况为 Omega(g(n))。\\
+\hspace{4em}则存在 c',n' 使所有输入 I 满足 T(I) <= c'*g(n)；\\
+\hspace{4em}存在 c'',n'' 与某一输入 I' 满足 T(I') >= c''*g(n)。\\
+\hspace{4em}取 n0 = max{n',n''}, c1 = c'', c2 = c'，则对 n>=n0 有\\
+\hspace{6em}c1*g(n) <= min T(I) <= T(I) <= max T(I) <= c2*g(n)，\\
+\hspace{4em}即 T(n) = Theta(g(n))。\\
+
+\hspace{2em}综上，命题得证。
+
+  \item 绘制递归树求解$T(n)=4T\bigl(\lfloor n/2\rfloor\bigr)+cn$的紧渐近界，并通过代入法验证答案。
+
+答：\\
+\hspace{2em}(1) 递归树\\
+\hspace{4em}根代价：$cn$\\
+\hspace{4em}第$k$层：$4^k$个子问题，单代价$c\lfloor n/2^k\rfloor$，层总和$\le 4^k c(n/2^k)=cn\,2^k$\\
+\hspace{4em}树高$h=\lfloor\log_2 n\rfloor+1=\Theta(\log n)$\\
+\hspace{4em}总代价\\
+\hspace{6em}$T(n)\le cn\sum\limits_{k=0}^{h-1}2^k=cn(2^h-1)=\Theta(cn\cdot n)=\Theta(n^2)$\\
+\hspace{4em}下界同理$\Omega(n^2)$，故紧界$\Theta(n^2)$。\\
+
+\hspace{2em}(2) 代入法验证\\
+\hspace{4em}猜$T(n)\le An^2-Bn$（加强归纳）。\\
+\hspace{4em}$T(n)=4T\bigl(\lfloor n/2\rfloor\bigr)+cn\le 4\bigl[A(n/2)^2-B(n/2-1)\bigr]+cn$\\
+\hspace{8em}$=An^2-2Bn+4B+cn=An^2-Bn-(Bn-4B-cn)\le An^2-Bn$\\
+\hspace{4em}取$B\ge 4B+c$（即$B\ge 4c$）即可；下界同理。\\
+\hspace{4em}因此$T(n)=\Theta(n^2)$。
+
+  \item 证明在“排序置换法（Permute-By-Sorting）”中，所有优先级均唯一的概率至少为$1-1/n$。
+
+答：\\
+\hspace{2em}设数组长度为 $n$，为每个元素独立均匀随机地从 $\{1,2,\dots,n^3\}$ 选取优先级。\\
+\hspace{2em}定义事件 $C$：存在至少一对元素优先级相同。\\
+\hspace{2em}对任意固定的一对元素 $(i,j)$，\\
+\hspace{4em}$\displaystyle\Pr[\text{优先级相同}]=\frac{1}{n^3}$。\\
+\hspace{2em}共有 $\binom{n}{2}$ 对，由联合界\\
+\hspace{4em}$\displaystyle\Pr[C]\le\binom{n}{2}\frac{1}{n^3}=\frac{n(n-1)}{2n^3}<\frac{1}{2n}$。\\
+\hspace{2em}因此所有优先级均唯一的概率\\
+\hspace{4em}$\displaystyle\Pr[\,\overline{C}\,]=1-\Pr[C]>1-\frac{1}{2n}\ge 1-\frac{1}{n}$（当 $n\ge 2$ 时）。\\
+\hspace{2em}故结论成立。
+
+  \item 修改“排序置换法”，使其在存在两个或多个相同优先级时，仍能生成均匀随机置换。
+
+答：\\
+\hspace{2em}(1) 为每个元素 $A[i]$ 随机选择优先级 $P[i]\sim U\{1,\dots,n^3\}$，并同时记录其原始下标 $i$。\\
+\hspace{2em}(2) 对元素执行稳定排序，排序关键字为二元组 $(P[i], i)$。\\
+\hspace{4em} 由于第二关键字 $i$ 互异，任意两个元素的键值不可能完全相等，\\
+\hspace{4em} 因此稳定排序后得到唯一排列。\\
+\hspace{2em}(3) 所得排列即为均匀随机置换：\\
+\hspace{4em} 所有 $n!$ 种排列与 $n!$ 组互不相同的 $(P[\cdot],\cdot)$ 有序序列一一对应，\\
+\hspace{4em} 且每组序列出现的概率相同，故每种排列概率为 $1/n!$。\\
+\hspace{2em} 该算法在出现重复优先级时仍保持均匀随机性，无需重新采样。
+
+  \item 证明：若$f(n)$和$g(n)$均为单调递增函数，则$f(n)+g(n)$和$f(g(n))$也是单调递增函数；若两者均非负，则$f(n)g(n)$同样是单调递增函数。
+
+答：\\
+\hspace{2em}(1) 和函数 $h(n)=f(n)+g(n)$:\\
+\hspace{4em} 对任意 $n_1<n_2$，有 $f(n_1)<f(n_2)$ 且 $g(n_1)<g(n_2)$，\\
+\hspace{4em} 故 $h(n_1)=f(n_1)+g(n_1)<f(n_2)+g(n_2)=h(n_2)$，\\
+\hspace{4em} 因此 $h(n)$ 单调递增。\\
+
+\hspace{2em}(2) 复合函数 $h(n)=f(g(n))$:\\
+\hspace{4em} 对任意 $n_1<n_2$，由 $g$ 单调递增得 $g(n_1)<g(n_2)$；\\
+\hspace{4em} 再由 $f$ 单调递增得 $f(g(n_1))<f(g(n_2))$，\\
+\hspace{4em} 即 $h(n_1)<h(n_2)$，故 $h(n)$ 单调递增。\\
+
+\hspace{2em}(3) 积函数 $h(n)=f(n)g(n)$（非负情形）:\\
+\hspace{4em} 对任意 $n_1<n_2$，有 $0\le f(n_1)<f(n_2)$ 且 $0\le g(n_1)<g(n_2)$，\\
+\hspace{4em} 于是 $f(n_2)-f(n_1)>0$ 且 $g(n_2)-g(n_1)>0$，\\
+\hspace{4em} 差量 $h(n_2)-h(n_1)=f(n_2)g(n_2)-f(n_1)g(n_1)$\\
+\hspace{8em} $=f(n_2)(g(n_2)-g(n_1))+g(n_1)(f(n_2)-f(n_1))>0$，\\
+\hspace{4em} 故 $h(n)$ 单调递增。
+
+  \item 使用递归树确定$T(n)=4T(n/2+2)+n$的渐近上界，并通过代入法验证。
+
+答：\\
+\hspace{2em}1. 递归树法确定渐近上界\\
+\hspace{4em}（1）构建递归树：递归方程\( T(n) = 4T\left(\frac{n}{2} + 2\right) + n \)，分层分析如下：\\
+\hspace{6em}- 深度\( d=0 \)（根节点）：代价\( n \)，4个子问题，规模\( n_1 = \frac{n}{2} + 2 \)；\\
+\hspace{6em}- 深度\( d=1 \)：4个节点，每个代价\( \frac{n}{2} + 2 \)，总代价\( 4\left(\frac{n}{2} + 2\right) = 2n + 8 \)，规模\( n_2 = \frac{n}{4} + 3 \)；\\
+\hspace{6em}- 深度\( d \)：节点数\( 4^d \)，每个代价近似\( \frac{n}{2^d} \)，总代价\( 4^d \cdot \frac{n}{2^d} = 2^d n \)。\\
+\hspace{4em}（2）确定树深度：子问题规模降至常数时终止，由\( \frac{n}{2^d} + C = k \)（\( C,k \)为常数），得\( d \approx \log_2 n \)。\\
+\hspace{4em}（3）计算总代价：总代价为各层和与叶节点代价之和：\\
+\hspace{6em}\( T(n) = \sum_{d=0}^{\log_2 n - 1} 2^d n + \Theta(4^{\log_2 n}) \)，\\
+\hspace{6em}其中求和项\( \sum_{d=0}^{\log_2 n - 1} 2^d n = n \cdot \frac{2^{\log_2 n} - 1}{2 - 1} = n(n - 1) = \Theta(n^2) \)，\\
+\hspace{6em}叶节点数\( 4^{\log_2 n} = (2^2)^{\log_2 n} = n^2 \)，总代价\( \Theta(n^2) \)，\\
+\hspace{6em}故\( T(n) = \Theta(n^2) + \Theta(n^2) = \Theta(n^2) \)，渐近上界为\( O(n^2) \)。\\
+
+\hspace{2em}2. 代入法验证\\
+\hspace{4em}（1）假设：猜测\( T(n) \leq cn^2 - dn \)（\( c>0,d>0 \)为常数，线性项抵消常数项影响）。\\
+\hspace{4em}（2）归纳基础：\( n \leq n_0 \)（\( n_0 \)为足够大常数）时，\( T(n) \)为常数，取足够大\( c \)满足假设。\\
+\hspace{4em}（3）归纳步骤：设对所有\( k < n \)，\( T(k) \leq ck^2 - dk \)，则：\\
+\hspace{6em}\( T(n) = 4T\left(\frac{n}{2} + 2\right) + n \leq 4\left[c\left(\frac{n}{2} + 2\right)^2 - d\left(\frac{n}{2} + 2\right)\right] + n \)\\
+\hspace{6em}\( = 4\left( \frac{cn^2}{4} + 2cn + 4c - \frac{dn}{2} - 2d \right) + n \)\\
+\hspace{6em}\( = cn^2 + 8cn + 16c - 2dn - 8d + n \)\\
+\hspace{6em}\( = cn^2 + (8c + 1 - 2d)n + (16c - 8d) \)，\\
+\hspace{6em}要求上式\( \leq cn^2 - dn \)，即\( (8c + 1 - d)n + (16c - 8d) \leq 0 \)，\\
+\hspace{6em}取\( d = 8c + 1 \)，代入得\( -48c - 8 \leq 0 \)（恒成立），取\( c=1,d=9 \)满足条件。\\
+\hspace{4em}（4）结论：由归纳法，\( T(n) \leq n^2 - 9n \)对足够大\( n \)成立，故\( T(n) = O(n^2) \)。\\
+
+\hspace{2em}综上，\( T(n) \)的渐近上界为\( \boxed{O(n^2)} \)。
+
+  \item 证明快速排序（quicksort）的最佳情况运行时间为$\Omega(n\log n)$。
+
+答：\\
+\hspace{2em}快速排序的核心是分治策略：选取基准元素将数组划分为两部分，递归排序子数组。\\
+\hspace{2em}设最佳情况下运行时间为\( T(n) \)，最佳情况对应划分最均衡的场景——每次划分将数组\\
+\hspace{2em}分为大小相等的两部分（即左、右子数组规模均为\( \lfloor n/2 \rfloor \)或\( \lceil n/2 \rceil \)）。\\
+
+\hspace{2em}1. 建立递归方程\\
+\hspace{4em}划分操作的时间复杂度为\( \Theta(n) \)（遍历数组比较元素），递归处理两个子数组，故：\\
+\hspace{6em}\( T(n) = 2T(n/2) + \Theta(n) \)（\( n \geq 2 \)），\\
+\hspace{6em}边界条件：\( T(1) = \Theta(1) \)（单个元素无需排序）。\\
+
+\hspace{2em}2. 用代入法证明\( T(n) = \Omega(n\log n) \)\\
+\hspace{4em}需证明存在常数\( c > 0 \)和\( n_0 > 0 \)，使得对所有\( n \geq n_0 \)，有\( T(n) \geq cn\log n \)。\\
+\hspace{4em}（1）归纳基础：取\( n_0 = 2 \)，当\( n = 2 \)时，\( T(2) = 2T(1) + \Theta(2) \geq 2c\log 1 + 2c = 2c \)，\\
+\hspace{6em}取\( c \)足够小（如\( c = 1 \)），满足\( T(2) \geq 2\log 2 = 2 \)。\\
+\hspace{4em}（2）归纳假设：假设对所有\( k < n \)，有\( T(k) \geq ck\log k \)。\\
+\hspace{4em}（3）归纳步骤：对\( n \geq n_0 \)，\\
+\hspace{6em}\( T(n) = 2T(n/2) + \Theta(n) \geq 2 \cdot c(n/2)\log(n/2) + dn \)（\( d > 0 \)为划分的常数因子）\\
+\hspace{6em}\( = cn(\log n - \log 2) + dn = cn\log n - cn + dn \)，\\
+\hspace{6em}当\( d \geq c \)时，\( -cn + dn \geq 0 \)，故\( T(n) \geq cn\log n \)。\\
+
+\hspace{2em}3. 结论\\
+\hspace{4em}由归纳法可知，快速排序最佳情况运行时间满足\( T(n) = \Omega(n\log n) \)。\\
+
+\hspace{2em}综上，命题得证。
+
+\end{enumerate}
+
+\section*{Problem部分}
+在7.4.2节中，随机化快速排序的分析假设所有元素值互不相同，本节将探讨元素值存在相等情况时的情形。
+
+\begin{enumerate}
+    \item 假设所有元素值均相等，此时随机化快速排序的运行时间是多少？
+
+    答：\\
+\hspace{2em}当所有元素均相等时，随机化快速排序的划分过程始终将数组划分为“全为相等元素的子数组”与“空数组”。\\
+\hspace{2em}设输入规模为\( n \)，运行时间为\( T(n) \)，划分操作耗时\( \Theta(n) \)，递归调用仅处理一个规模为\( n-1 \)的子数组（因基准元素与所有元素相等，另一子数组为空），故递归方程为：\\
+\hspace{4em}\( T(n) = T(n-1) + \Theta(n) \)，边界条件\( T(1) = \Theta(1) \)。\\
+\hspace{2em}展开递归方程：\( T(n) = \Theta(n) + \Theta(n-1) + \dots + \Theta(1) = \Theta(n^2) \)，\\
+\hspace{2em}即运行时间为\( \boxed{\Theta(n^2)} \)。
+    
+    \item 修改划分（Partition）过程，使其返回两个索引$q$和$t$，满足：
+    \begin{itemize}
+        \item 数组$A[q..t]$中的所有元素均相等
+        \item 数组$A[p..q-1]$中的每个元素均严格小于$A[q]$
+        \item 数组$A[t+1..r]$中的每个元素均严格大于$A[q]$
+    \end{itemize}
+    你修改后的划分过程$\text{Partition}'(A, p, r)$需耗时$\Theta(r-p)$。
+
+    答：\\
+\hspace{2em}修改后的$\text{Partition}'(A, p, r)$通过一次遍历划分数组，统计并分离“小于”“等于”“大于”基准的元素，最终返回相等元素区间的左右索引，伪代码如下：\\
+\\
+Partition'(A, p, r):\\
+\hspace{2em}x = A[r]  // 选择最右元素作为基准（后续可结合随机化）\\
+\hspace{2em}less = p - 1  // “小于基准”区间的右边界\\
+\hspace{2em}equal = p - 1  // “等于基准”区间的右边界\\
+\hspace{2em}for i = p  to  r:\\
+\hspace{4em}if A[i] < x:\\
+\hspace{6em}less = less + 1\\
+\hspace{6em}equal = equal + 1\\
+\hspace{6em}exchange A[equal] with A[i]\\
+\hspace{6em}exchange A[less] with A[equal]\\
+\hspace{4em}elif A[i] == x:\\
+\hspace{6em}equal = equal + 1\\
+\hspace{6em}exchange A[equal] with A[i]\\
+\hspace{2em}q = less + 1  // 相等区间的左索引\\
+\hspace{2em}t = equal      // 相等区间的右索引\\
+\hspace{2em}return (q, t)\\
+\\
+\hspace{2em}该过程仅遍历数组一次，操作均为常数时间，总耗时$\boxed{\Theta(r-p)}$，满足要求。
+
+    
+    \item 修改随机化快速排序（Randomized-Quicksort），使其调用$\text{Partition}'$，命名为$\text{Randomized-Quicksort}'$；再修改快速排序（Quicksort），使其调用随机化划分过程（$\text{Randomized-Partition}'$），且仅对已知不相等的元素进行递归。
+
+    答：\\
+\hspace{2em}首先定义随机化划分过程$\text{Randomized-Partition}'$，结合$\text{Partition}'$实现基准随机选择；再分别修改随机化快速排序和普通快速排序，仅对“严格小于”和“严格大于”基准的子数组递归：\\
+\\
+Randomized-Partition'(A, p, r):\\
+\hspace{2em}i = random(p, r)  // 随机选择[p, r]内的索引作为基准位置\\
+\hspace{2em}exchange A[i] with A[r]\\
+\hspace{2em}return Partition'(A, p, r)\\
+\\
+Randomized-Quicksort'(A, p, r):\\
+\hspace{2em}if p < r:\\
+\hspace{4em}(q, t) = Randomized-Partition'(A, p, r)\\
+\hspace{4em}Randomized-Quicksort'(A, p, q-1)  // 递归处理“严格小于”基准的子数组\\
+\hspace{4em}Randomized-Quicksort'(A, t+1, r)  // 递归处理“严格大于”基准的子数组\\
+\\
+Quicksort'(A, p, r):\\
+\hspace{2em}if p < r:\\
+\hspace{4em}(q, t) = Randomized-Partition'(A, p, r)\\
+\hspace{4em}Quicksort'(A, p, q-1)  // 仅对非相等元素子数组递归\\
+\hspace{4em}Quicksort'(A, t+1, r)
+    
+    \item 如何通过$\text{Quicksort}'$调整7.4.2节的分析，避免假设元素值互不相同？
+
+    答：\\
+\hspace{2em}(1) 定义运行时间随机变量：设$T(n)$为Quicksort'在规模$n$输入上的运行时间，划分后小于基准的子数组规模为$k = q-p$，大于基准的子数组规模为$n-1-t+p$，因基准随机选择，$k$服从均匀分布（$0 \leq k \leq n-1$）。\\
+\hspace{2em}(2) 递归方程调整：划分耗时$\Theta(n)$，递归仅处理两个严格不等元素的子数组，故：\\
+\hspace{4em}$E[T(n)] = \frac{1}{n} \sum_{k=0}^{n-1} E[T(k) + T(n-1-k)] + \Theta(n)$，\\
+\hspace{4em}由对称性$E[T(k)] = E[T(n-1-k)]$，简化为$E[T(n)] = \frac{2}{n} \sum_{k=0}^{n-1} E[T(k)] + \Theta(n)$。\\
+\hspace{2em}(3) 归纳法证明：假设对所有$m < n$，$E[T(m)] \leq c m \log m$（$c$为常数），代入递归方程：\\
+\hspace{4em}$E[T(n)] \leq \frac{2c}{n} \sum_{k=2}^{n-1} k \log k + \Theta(n)$，\\
+\hspace{4em}利用求和不等式$\sum_{k=2}^{n-1} k \log k \leq \frac{n^2 \log n}{2} - \frac{n^2}{4}$，化简得$E[T(n)] \leq c n \log n$。\\
+\hspace{2em}(4) 结论：Quicksort'的期望运行时间仍为$\boxed{\Theta(n \log n)}$，无需假设元素互不相同。
+
+\end{enumerate}
+
+%\end{CJK}
+\end{document}
